@@ -1,4 +1,4 @@
-"""`actl notify-hooks`: what is configured, and a test note through the channels."""
+"""`orberad notify-hooks`: what is configured, and a test note through the channels."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ import secrets
 import sys
 from typing import Any, TextIO
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.text import one_line
+from orberad.kernel import redact
+from orberad.kernel.clock import iso
+from orberad.kernel.text import one_line
 
-from actl_notify_hooks import contributor
-from actl_notify_hooks.channels import Channel
-from actl_notify_hooks.config import CHANNEL_IDS
+from orberad_notify_hooks import contributor
+from orberad_notify_hooks.channels import Channel
+from orberad_notify_hooks.config import CHANNEL_IDS
 
 EXIT_OK, EXIT_NONE_ENABLED, EXIT_FAILED = 0, 2, 3
 
@@ -28,7 +28,7 @@ class Command:
         if args.action == "test":
             return _test(args, out)
         if args.channel:
-            print("actl: --channel goes with test", file=sys.stderr)
+            print("orberad: --channel goes with test", file=sys.stderr)
             return EXIT_NONE_ENABLED
         return _status(args, out)
 
@@ -96,7 +96,7 @@ def _try(channel: Channel) -> str | None:
     note = {
         "id": "n-test" + secrets.token_hex(4),
         "kind": "test",
-        "title": "actl test notification",
+        "title": "orberad test notification",
         "text": "If you can read this, the channel works.",
         "ts": iso(),
     }

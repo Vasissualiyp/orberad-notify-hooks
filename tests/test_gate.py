@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_notify_hooks.gate import MEMORY, Gate
+from orberad_notify_hooks.gate import MEMORY, Gate
 
 KINDS = ("done", "error")
 

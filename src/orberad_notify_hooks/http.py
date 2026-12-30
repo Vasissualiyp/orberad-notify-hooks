@@ -14,14 +14,14 @@ from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlsplit
 
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
 URL_MAX = 2000
 BODY_MAX = 64 * 1024
 ANSWER_MAX = 4096
 
 
-class HttpFailed(ActlError):
+class HttpFailed(OrberadError):
     """`status` is the answer's status, or None when there was no answer."""
 
     code = "http"

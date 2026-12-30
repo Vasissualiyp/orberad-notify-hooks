@@ -28,4 +28,4 @@ files = ["secret files named by *_file settings (read only)", "<state>/plugins/n
 programs = ["notify-send or osascript or the configured desktop.command"]
 
 [entry]
-python = "actl_notify_hooks:contributor"
+python = "orberad_notify_hooks:contributor"

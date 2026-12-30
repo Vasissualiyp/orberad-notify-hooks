@@ -3,13 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel import log
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel import log
+from orberad.kernel.clock import FakeClock
 
-from actl_notify_hooks import channels as module
-from actl_notify_hooks.channels import Desktop, Ntfy, Webhook, screen_text
-from actl_notify_hooks.config import parse
-from actl_notify_hooks.gate import Gate
+from orberad_notify_hooks import channels as module
+from orberad_notify_hooks.channels import Desktop, Ntfy, Webhook, screen_text
+from orberad_notify_hooks.config import parse
+from orberad_notify_hooks.gate import Gate
 
 NOTE = {
     "id": "n-0a1b2c3d4e5f",
@@ -43,7 +43,7 @@ def test_desktop_fills_the_template_with_one_word_each(desktop_calls, tmp_path: 
     channel = make(Desktop, {"desktop": {"enabled": True}})
     title = f'-t "quoted" $(touch {tmp_path}/ran) {{text}}'
     channel.send({"kind": "permission", "title": title, "text": "web/api"}, {})
-    assert desktop_calls() == [["-a", "actl", "-u", "critical", "--", title, "web/api"]]
+    assert desktop_calls() == [["-a", "orberad", "-u", "critical", "--", title, "web/api"]]
     assert not (tmp_path / "ran").exists()
 
 
@@ -120,7 +120,7 @@ def test_the_webhook_body(receiver) -> None:
     }
     assert screen_asked == []
     assert seen.headers["content-type"] == "application/json"
-    assert seen.headers["user-agent"] == "actl-notify-hooks/0.1.0"
+    assert seen.headers["user-agent"] == "orberad-notify-hooks/0.1.0"
 
 
 def test_a_bare_note_has_only_what_is_known(receiver) -> None:

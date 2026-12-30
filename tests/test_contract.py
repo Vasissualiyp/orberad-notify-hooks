@@ -6,15 +6,15 @@ import os
 import time
 from pathlib import Path
 
-from agentctl_core import builtin
-from agentctl_core.kernel.boot import Booted, boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin
+from orberad.kernel.boot import Booted, boot
+from orberad.kernel.config import Config
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
 TREE = Path(__file__).resolve().parent.parent
 SRC = TREE / "src"
-ENTRY = "actl_notify_hooks:contributor"
+ENTRY = "orberad_notify_hooks:contributor"
 
 
 def booted(section: dict) -> Booted:
@@ -59,7 +59,7 @@ def test_the_page_schema_names_every_setting() -> None:
 
 
 def test_the_servers_notes_reach_the_webhook(receiver) -> None:
-    from agentctl_core.testing.web import ServerProcess, pair
+    from orberad.testing.web import ServerProcess, pair
 
     paths = Paths.from_env()
     paths.config_dir.mkdir(parents=True)
@@ -100,10 +100,10 @@ CONFIG_ONLY = {
 
 
 def test_the_settings_page_sets_switches_and_limits_but_no_program_file_or_address() -> None:
-    from agentctl_core.testing.web import ServerProcess, pair
+    from orberad.testing.web import ServerProcess, pair
 
     home = plugins.home_with(TREE)
-    with ServerProcess(env={"ACTL_HOME": str(home)}) as server:
+    with ServerProcess(env={"ORBERAD_HOME": str(home)}) as server:
         session = pair(server.url, server.pair_link)
 
         def save(values: dict) -> int:

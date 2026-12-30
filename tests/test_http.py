@@ -4,7 +4,7 @@ import time
 
 import pytest
 
-from actl_notify_hooks.http import HttpFailed, check_url, post_json
+from orberad_notify_hooks.http import HttpFailed, check_url, post_json
 
 
 def post(url: str, *, timeout: float = 5, allow_http: bool = False) -> int:

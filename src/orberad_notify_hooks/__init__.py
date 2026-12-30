@@ -6,7 +6,7 @@ from __future__ import annotations
 import threading
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     CliCommand,
     NotifyChannel,
     NotifyKind,
@@ -14,10 +14,10 @@ from agentctl_core.kernel.contrib import (
     Worker,
 )
 
-from actl_notify_hooks.channels import Channel, Desktop, Ntfy, Webhook
-from actl_notify_hooks.config import REMINDER_KIND, SCHEMA, Settings, parse
-from actl_notify_hooks.gate import Gate
-from actl_notify_hooks.reminder import Reminder, run_pass
+from orberad_notify_hooks.channels import Channel, Desktop, Ntfy, Webhook
+from orberad_notify_hooks.config import REMINDER_KIND, SCHEMA, Settings, parse
+from orberad_notify_hooks.gate import Gate
+from orberad_notify_hooks.reminder import Reminder, run_pass
 
 __version__ = "0.1.0"
 
@@ -60,7 +60,7 @@ class Contributor:
         command = CliCommand(
             "notify-hooks",
             "desktop, webhook and ntfy notifications",
-            "actl_notify_hooks.cli:Command",
+            "orberad_notify_hooks.cli:Command",
             inside_agent="refuse",
         )
         api.points.contribute("core.cli", command)

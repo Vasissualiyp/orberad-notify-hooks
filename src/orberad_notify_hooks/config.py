@@ -10,9 +10,9 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
-from actl_notify_hooks.http import check_url
+from orberad_notify_hooks.http import check_url
 
 CHANNEL_IDS = ("desktop", "webhook", "ntfy")
 REMINDER_KIND = "notify-hooks.reminder"
@@ -22,7 +22,7 @@ SECRET_MAX = 4096
 
 # "--" ends the options: a title that begins with "-" is still a title.
 DEFAULT_DESKTOP = {
-    "linux": ["notify-send", "-a", "actl", "-u", "{urgency}", "--", "{title}", "{text}"],
+    "linux": ["notify-send", "-a", "orberad", "-u", "{urgency}", "--", "{title}", "{text}"],
     "darwin": [
         "osascript",
         "-e",
@@ -48,7 +48,7 @@ NTFY_PRIORITY = {"permission": 5, "question": 4, "error": 4, REMINDER_KIND: 4, "
 _HEADER_NAME = re.compile(r"[A-Za-z0-9-]{1,64}\Z")
 
 
-class SecretError(ActlError):
+class SecretError(OrberadError):
     code = "secret"
 
 

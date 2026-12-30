@@ -4,14 +4,14 @@ import threading
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel import log
-from agentctl_core.kernel.clock import FakeClock, iso
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.model.fleet import Card, Fleet
+from orberad.kernel import log
+from orberad.kernel.clock import FakeClock, iso
+from orberad.kernel.store import JsonStore
+from orberad.model.fleet import Card, Fleet
 
-from actl_notify_hooks import Contributor
-from actl_notify_hooks.config import ReminderConf, parse
-from actl_notify_hooks.reminder import Reminder, run_pass
+from orberad_notify_hooks import Contributor
+from orberad_notify_hooks.config import ReminderConf, parse
+from orberad_notify_hooks.reminder import Reminder, run_pass
 
 
 def card(clock: FakeClock, **more) -> Card:

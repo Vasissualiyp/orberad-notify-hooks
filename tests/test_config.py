@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from actl_notify_hooks.config import DEFAULT_KINDS, SCHEMA, SecretError, parse, secret
+from orberad_notify_hooks.config import DEFAULT_KINDS, SCHEMA, SecretError, parse, secret
 
 
 def test_by_default_everything_is_off_and_nothing_is_wrong() -> None:

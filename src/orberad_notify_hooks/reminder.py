@@ -9,13 +9,13 @@ from logging import Logger
 from typing import Any
 from urllib.parse import quote
 
-from agentctl_core.kernel.clock import iso, parse
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.text import one_line
-from agentctl_core.model.types import Card
+from orberad.kernel.clock import iso, parse
+from orberad.kernel.store import JsonStore
+from orberad.kernel.text import one_line
+from orberad.model.types import Card
 
-from actl_notify_hooks.channels import Channel
-from actl_notify_hooks.config import REMINDER_KIND, ReminderConf
+from orberad_notify_hooks.channels import Channel
+from orberad_notify_hooks.config import REMINDER_KIND, ReminderConf
 
 PHRASE = {"needs_permission": "needs permission", "waiting_input": "asked a question"}
 

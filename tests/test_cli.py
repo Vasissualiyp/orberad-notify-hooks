@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from agentctl_core.kernel.paths import Paths
+from orberad.kernel.paths import Paths
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 PERSON = Path(__file__).resolve().parent / "person.py"
@@ -15,14 +15,14 @@ PERSON = Path(__file__).resolve().parent / "person.py"
 def configure(text: str = "") -> None:
     paths = Paths.from_env()
     paths.config_dir.mkdir(parents=True, exist_ok=True)
-    paths.config_file.write_text('[plugins]\nextra = ["actl_notify_hooks:contributor"]\n' + text)
+    paths.config_file.write_text('[plugins]\nextra = ["orberad_notify_hooks:contributor"]\n' + text)
 
 
-def actl(*argv: str, expect: int = 0, **env: str) -> subprocess.CompletedProcess:
+def orberad(*argv: str, expect: int = 0, **env: str) -> subprocess.CompletedProcess:
     path = os.pathsep.join(filter(None, [str(SRC), os.environ.get("PYTHONPATH")]))
-    words = [sys.executable, "-P", "-m", "agentctl_core", "notify-hooks", *argv]
-    # With ACTL_AGENT set the program runs as it is, so the refusal is the real one.
-    if "ACTL_AGENT" not in env:
+    words = [sys.executable, "-P", "-m", "orberad", "notify-hooks", *argv]
+    # With ORBERAD_AGENT set the program runs as it is, so the refusal is the real one.
+    if "ORBERAD_AGENT" not in env:
         words = [sys.executable, "-I", str(PERSON), *words]
     done = subprocess.run(
         words,
@@ -42,9 +42,9 @@ def webhook(url: str) -> str:
 
 def test_status_when_nothing_is_set() -> None:
     configure()
-    said = actl().stdout
+    said = orberad().stdout
     assert "desktop  off\n" in said and "reminder off\n" in said
-    found = json.loads(actl("--json").stdout)
+    found = json.loads(orberad("--json").stdout)
     assert [c["id"] for c in found["channels"]] == ["desktop", "webhook", "ntfy"]
     assert all(c["why"] == "off" and not c["ready"] for c in found["channels"])
     assert found["errors"] == [] and "core_notes" not in found
@@ -58,43 +58,43 @@ def test_status_names_what_is_missing(tmp_path: Path) -> None:
         + f'topic_file = "{tmp_path}/none"\n'
         + "[plugins.notify-hooks.reminder]\nenabled = true\n"
     )
-    said = actl().stdout
+    said = orberad().stdout
     assert "webhook  on   ready      permission question error done notify-hooks.reminder" in said
     assert "ntfy     on   not ready  secret: topic_file: cannot read the file" in said
     assert "reminder on   after 15 min, every 60 min, at most 3 times" in said
     assert "setting: burst_max must be" in said and "private-path" not in said
-    assert "private-path" not in actl("--json").stdout
+    assert "private-path" not in orberad("--json").stdout
 
 
 def test_a_test_note_is_sent(receiver) -> None:
     configure(webhook(receiver.url))
-    assert actl("test").stdout == "webhook  sent\n"
+    assert orberad("test").stdout == "webhook  sent\n"
     (seen,) = receiver.requests
-    assert seen.body["kind"] == "test" and seen.body["title"] == "actl test notification"
+    assert seen.body["kind"] == "test" and seen.body["title"] == "orberad test notification"
 
 
 def test_a_test_note_that_fails(receiver) -> None:
     receiver.status = 500
     configure(webhook(receiver.url))
-    found = json.loads(actl("test", "--json", expect=3).stdout)
+    found = json.loads(orberad("test", "--json", expect=3).stdout)
     assert found == {
         "results": [{"id": "webhook", "ok": False, "error": "the server answered 500"}]
     }
-    assert "webhook  failed: the server answered 500" in actl("test", expect=3).stdout
+    assert "webhook  failed: the server answered 500" in orberad("test", expect=3).stdout
 
 
 def test_one_channel_only(receiver, desktop_calls) -> None:
     configure(webhook(receiver.url) + "[plugins.notify-hooks.desktop]\nenabled = true\n")
-    actl("test", "--channel", "desktop")
+    orberad("test", "--channel", "desktop")
     assert len(desktop_calls()) == 1 and receiver.requests == []
 
 
 def test_nothing_enabled() -> None:
     configure()
-    assert "no channel is enabled" in actl("test", expect=2).stderr
-    actl("--channel", "desktop", expect=2)
+    assert "no channel is enabled" in orberad("test", expect=2).stderr
+    orberad("--channel", "desktop", expect=2)
 
 
 def test_refused_inside_an_agent() -> None:
     configure()
-    actl(expect=3, ACTL_AGENT="box1/claude-1")
+    orberad(expect=3, ORBERAD_AGENT="box1/claude-1")

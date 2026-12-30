@@ -12,12 +12,12 @@ from collections.abc import Callable, Mapping
 from logging import Logger
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.kernel.text import one_line, strip_ansi
+from orberad.kernel import redact
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import OrberadError
+from orberad.kernel.text import one_line, strip_ansi
 
-from actl_notify_hooks.config import (
+from orberad_notify_hooks.config import (
     DEFAULT_DESKTOP,
     NTFY_PRIORITY,
     URGENCY,
@@ -26,8 +26,8 @@ from actl_notify_hooks.config import (
     Settings,
     secret,
 )
-from actl_notify_hooks.gate import Gate
-from actl_notify_hooks.http import check_url, post_json
+from orberad_notify_hooks.gate import Gate
+from orberad_notify_hooks.http import check_url, post_json
 
 LOG_EVERY_S = 60.0
 _PLACEHOLDER = re.compile(r"\{(title|text|urgency|kind|link)\}")
@@ -35,7 +35,7 @@ _PLACEHOLDER = re.compile(r"\{(title|text|urgency|kind|link)\}")
 Note = dict[str, Any]
 
 
-class ChannelFailed(ActlError):
+class ChannelFailed(OrberadError):
     code = "channel"
 
 
@@ -190,11 +190,11 @@ class Desktop(Channel):
 
 class _Http(Channel):
     def _post(self, url: str, body: Mapping[str, Any], headers: Mapping[str, str]) -> None:
-        from actl_notify_hooks import __version__
+        from orberad_notify_hooks import __version__
 
         sent = {
             "Content-Type": "application/json",
-            "User-Agent": f"actl-notify-hooks/{__version__}",
+            "User-Agent": f"orberad-notify-hooks/{__version__}",
             **headers,
         }
         allow = self.conf.values["allow_http"]

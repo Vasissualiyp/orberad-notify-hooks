@@ -1,7 +1,7 @@
 """The fakes, on top of core's test isolation.
 
-core's `agentctl_core.testing.isolation` (loaded with `-p` in pyproject.toml) gives each test its
-own ACTL_HOME, HOME and XDG roots, ACTL_HOST_NAME=box1, stubs of real tools and no network
+core's `orberad.testing.isolation` (loaded with `-p` in pyproject.toml) gives each test its
+own ORBERAD_HOME, HOME and XDG roots, ORBERAD_HOST_NAME=box1, stubs of real tools and no network
 beyond this machine. Here a fake notify-send comes first on PATH and no proxy is set.
 """
 
