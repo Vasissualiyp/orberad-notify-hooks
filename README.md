@@ -1,5 +1,7 @@
 # orberad-notify-hooks
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Get told on your desktop, by webhook or through [ntfy](https://ntfy.sh) when an agent needs you or
 finishes, and again when it has waited too long. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
