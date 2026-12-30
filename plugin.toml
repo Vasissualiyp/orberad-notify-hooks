@@ -1,0 +1,31 @@
+manifest = 1
+id = "notify-hooks"
+name = "Notification hooks"
+version = "0.1.0"
+description = "Desktop, webhook and ntfy notifications, and a reminder when an agent waits too long."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.10,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "notify-send", reason = "desktop notifications on Linux (libnotify); not needed on macOS or with desktop.command", optional = true, check = ["notify-send", "--version"] },
+]
+services = [
+  { name = "webhook receiver", reason = "the webhook channel posts to it", optional = true, setting = "webhook.url" },
+  { name = "ntfy server", reason = "the ntfy channel publishes to it", optional = true, setting = "ntfy.server" },
+]
+
+[uses]
+network = ["HTTPS POST to the configured webhook URL", "HTTPS POST to the configured ntfy server"]
+files = ["secret files named by *_file settings (read only)", "<state>/plugins/notify-hooks/reminders.json"]
+programs = ["notify-send or osascript or the configured desktop.command"]
+
+[entry]
+python = "actl_notify_hooks:contributor"
